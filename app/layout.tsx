@@ -6,17 +6,24 @@ import "./globals.css";
 const FONTS_URL =
   "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap";
 
+const SITE_URL = "https://cedric-kaze.vercel.app";
+const TITLE = "Cédric Kaze Ngangue — Développeur full-stack senior";
+
 export const metadata: Metadata = {
-  title: "Cédric Kaze Ngangue — Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
   description:
-    "Développeur logiciel full-stack à Montréal : systèmes temps réel, paiements mobile money, agents IA, applications web et mobiles.",
+    "Développeur full-stack senior à Montréal : systèmes temps réel, paiements mobile money, agents IA, applications web et mobiles.",
   icons: { icon: "/favicon.svg" },
+  // L'image d'aperçu (1200×630) est générée par app/opengraph-image.tsx.
   openGraph: {
-    title: "Cédric Kaze Ngangue — Portfolio",
-    description: "Développeur full-stack TypeScript à Montréal : temps réel, paiements mobile money, agents IA, web et mobile.",
     type: "website",
+    url: SITE_URL,
+    title: TITLE,
+    description: "Plus de 30 000 utilisateurs servis : temps réel, paiements mobile money, agents IA. Résident permanent à Montréal.",
     locale: "fr_CA",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

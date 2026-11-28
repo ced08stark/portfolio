@@ -2,6 +2,7 @@ import LiveBoard from "@/components/LiveBoard";
 import Nav from "@/components/Nav";
 import Projects from "@/components/Projects";
 import CvModal from "@/components/CvModal";
+import Growth from "@/components/Growth";
 import ScrollReveal from "@/components/ScrollReveal";
 import { T } from "@/components/lang";
 import { AnimPause, CopyEmail, CountUp, DeployLog, TypingWord } from "@/components/widgets";
@@ -54,10 +55,10 @@ export default function Home() {
                   <span className="caret" aria-hidden="true" />
                 </p>
                 <p className="lede fr">
-                  Développeur full-stack TypeScript. Mes applications servent <strong>plus de 26 000 utilisateurs</strong>, encaissent des paiements mobile money dans plusieurs pays africains et corrigent des examens avec des agents IA. Je les déploie et je les garde en ligne 24 h/24.
+                  Développeur full-stack senior. Mes applications servent <strong>plus de 30 000 utilisateurs</strong>, encaissent des paiements mobile money dans plusieurs pays africains et corrigent des examens avec des agents IA. Je les déploie et je les garde en ligne 24 h/24.
                 </p>
                 <p className="lede en">
-                  Full-stack TypeScript developer. My applications serve <strong>more than 26,000 users</strong>, collect mobile money payments across several African countries and grade exams with AI agents. I deploy them and keep them online 24/7.
+                  Senior full-stack developer. My applications serve <strong>more than 30,000 users</strong>, collect mobile money payments across several African countries and grade exams with AI agents. I deploy them and keep them online 24/7.
                 </p>
                 <div className="cta">
                   <a className="btn main" href="#projets"><T fr="Voir les projets" en="See the projects" /></a>
@@ -71,7 +72,12 @@ export default function Home() {
 
             <div className="figures">
               <div className="fig">
-                <div className="n"><CountUp to={26000} /><em>+</em></div>
+                <div className="n"><CountUp to={30000} /><em>+</em></div>
+                <p className="fr">utilisateurs sur l&apos;ensemble de mes applications</p>
+                <p className="en">users across all my applications</p>
+              </div>
+              <div className="fig">
+                <div className="n"><CountUp to={27000} /><em>+</em></div>
                 <p className="fr">utilisateurs sur la plateforme Objectif Canada</p>
                 <p className="en">users on the Objectif Canada platform</p>
               </div>
@@ -81,17 +87,15 @@ export default function Home() {
                 <p className="en">Android installs of the mobile app</p>
               </div>
               <div className="fig">
-                <div className="n"><CountUp to={2000} /><em>+</em></div>
-                <p className="fr">joueurs sur un jeu multijoueur en temps réel</p>
-                <p className="en">players on a real-time multiplayer game</p>
-              </div>
-              <div className="fig">
                 <div className="n">24/7</div>
                 <p className="fr">disponibilité, avec serveurs de secours</p>
                 <p className="en">availability, with backup servers</p>
               </div>
             </div>
           </section>
+
+          {/* CROISSANCE */}
+          <Growth />
 
           {/* PROJETS */}
           <Projects />
@@ -149,36 +153,51 @@ export default function Home() {
             <h2 className="en">Five years of experience, two degrees in evening classes</h2>
             <div className="path">
               <div className="step">
-                <div className="when"><T fr="févr. 2025 – nov. 2026" en="Feb 2025 – Nov 2026" /></div>
+                <div className="when"><T fr="nov. 2023 – nov. 2026" en="Nov 2023 – Nov 2026" /></div>
                 <div>
-                  <h3 className="fr">Associé et développeur full-stack</h3>
-                  <h3 className="en">Partner and Full-Stack Developer</h3>
-                  <p className="org">High Reference SARL (HREFF), Douala · <T fr="à distance" en="remote" /></p>
+                  <h3 className="fr">Développeur full-stack senior</h3>
+                  <h3 className="en">Senior Full-Stack Developer</h3>
+                  <p className="org">
+                    <T
+                      fr="Objectif Canada (freelance), puis associé de High Reference SARL · temps partiel, à distance"
+                      en="Objectif Canada (freelance), then Partner at High Reference SARL · part-time, remote"
+                    />
+                  </p>
                   <ul className="fr">
-                    <li>Objectif Canada, Dice Game, Khonamis : web, mobile, temps réel, paiements et IA</li>
-                    <li>Conception, déploiement et administration d&apos;environ trois serveurs de production</li>
-                    <li>Équipe produit distribuée, sprints de 2 semaines</li>
+                    <li>Objectif Canada créé en freelance, de 0 à plus de 27 000 utilisateurs ; le projet a mené à la création de la société</li>
+                    <li>Correction des examens ramenée de 12 à 24 h à quelques minutes grâce à l&apos;IA</li>
+                    <li>Déploiements ramenés de 30 min à moins de 5 min ; aucune panne de plus d&apos;une heure en 2026</li>
+                    <li>Coordination de 2 développeurs sur le tableau de bord d&apos;administration</li>
                   </ul>
                   <ul className="en">
-                    <li>Objectif Canada, Dice Game, Khonamis: web, mobile, real time, payments and AI</li>
-                    <li>Designed, deployed and ran about three production servers</li>
-                    <li>Distributed product team, 2-week sprints</li>
+                    <li>Built Objectif Canada as a freelancer, from 0 to 27,000+ users; the project led to the founding of the company</li>
+                    <li>Cut exam grading from 12–24 h to a few minutes with AI</li>
+                    <li>Cut deployments from 30 min to under 5 min; no outage longer than one hour in 2026</li>
+                    <li>Coordinated 2 developers on the admin dashboard</li>
                   </ul>
                 </div>
               </div>
               <div className="step">
                 <div className="when"><T fr="sept. 2022 – oct. 2026" en="Sep 2022 – Oct 2026" /></div>
                 <div>
-                  <h3 className="fr">Technicien en développement des applications</h3>
-                  <h3 className="en">Application Development Technician</h3>
-                  <p className="org">E-Workspace, Douala · <T fr="CDI" en="permanent" /></p>
+                  <h3 className="fr">Développeur full-stack</h3>
+                  <h3 className="en">Full-Stack Developer</h3>
+                  <p className="org">
+                    E-Workspace, Douala ·{" "}
+                    <T
+                      fr="CDI, temps plein · titre officiel : technicien en développement des applications"
+                      en="full-time, permanent · official title: Application Development Technician"
+                    />
+                  </p>
                   <ul className="fr">
-                    <li>API et interfaces d&apos;administration en TypeScript : fidélisation client (porte-monnaie, points, QR code), formation en ligne</li>
-                    <li>Déploiement et administration des applications, documentation technique</li>
+                    <li>Encadrement de 2 stagiaires de licence en génie logiciel jusqu&apos;à leur soutenance</li>
+                    <li>2 applications déployées en production (carte de fidélité, Loko covoiturage) ; programme de fidélisation en phase pilote auprès de supermarchés</li>
+                    <li>GED Open Bee déployée en 2 mois chez un client assureur d&apos;Afrique centrale</li>
                   </ul>
                   <ul className="en">
-                    <li>TypeScript APIs and admin interfaces: customer loyalty (wallet, points, QR code), online training</li>
-                    <li>Application deployment and administration, technical documentation</li>
+                    <li>Mentored 2 software engineering interns through their final project defence</li>
+                    <li>2 apps deployed to production (loyalty card, Loko carpooling); loyalty program in pilot with supermarkets</li>
+                    <li>Open Bee EDMS rolled out in 2 months for a Central African insurance client</li>
                   </ul>
                 </div>
               </div>
@@ -189,12 +208,12 @@ export default function Home() {
                   <h3 className="en">Junior Full-Stack Developer (professional internship)</h3>
                   <p className="org">E-Workspace, Douala · <T fr="1 an" en="1 year" /></p>
                   <ul className="fr">
-                    <li>Gestionnaire d&apos;applications basé sur l&apos;annuaire LDAP de l&apos;entreprise, en React et Laravel</li>
-                    <li>Authentification centralisée et gestion des accès aux applications par utilisateur et par groupe</li>
+                    <li>Tous les employés et toutes les applications internes reliés à un accès unique, via l&apos;annuaire LDAP (React, Laravel)</li>
+                    <li>Gestion des droits d&apos;accès par utilisateur et par groupe</li>
                   </ul>
                   <ul className="en">
-                    <li>Application manager based on the company&apos;s LDAP directory, with React and Laravel</li>
-                    <li>Centralized authentication and application access management by user and group</li>
+                    <li>Every employee and every internal app connected to a single sign-in through the LDAP directory (React, Laravel)</li>
+                    <li>Access rights managed by user and group</li>
                   </ul>
                 </div>
               </div>

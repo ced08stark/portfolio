@@ -77,7 +77,7 @@ export default function Projects() {
             <div className="dash">
               <div className="k">
                 <T fr="Utilisateurs" en="Users" />
-                <b>26 000+</b>
+                <b>27 000+</b>
               </div>
               <div className="bars">
                 {BARS.map((h, k) => (
@@ -108,7 +108,7 @@ export default function Projects() {
           <p className="what en">Preparation platform for the TCF, TEF and IELTS language exams, for people immigrating to Canada.</p>
           <div className="result">
             <div>
-              <b>26 000+</b>
+              <b>27 000+</b>
               <T fr="utilisateurs web" en="web users" />
             </div>
             <div>
@@ -220,8 +220,8 @@ export default function Projects() {
             <T fr="En production" en="In production" />
           </span>
           <h3>Dice Game</h3>
-          <p className="what fr">Jeu de dés multijoueur en temps réel avec comptes, solde et historique des transactions.</p>
-          <p className="what en">Real-time multiplayer dice game with accounts, balance and transaction history.</p>
+          <p className="what fr">Premier jeu de l’écosystème k-tika : dés multijoueur en temps réel, relié au porte-monnaie électronique commun, avec historique des transactions.</p>
+          <p className="what en">First game in the k-tika ecosystem: real-time multiplayer dice, connected to the shared e-wallet, with transaction history.</p>
           <div className="result">
             <div>
               <b>2 000+</b>
@@ -247,8 +247,60 @@ export default function Projects() {
         </div>
       </article>
 
+      {/* Khonamis (vedette) */}
+      <article className={cls("big flip proj", "realtime")}>
+        <div className="scene kh anim" aria-hidden="true">
+          <span className="live">
+            <span className="pulse" />
+            <T fr="Match en direct" en="Live match" />
+          </span>
+          <div className="pitch">
+            <span className="score">2 – 1</span>
+            <span className="ball" />
+            {[
+              ["h", 12, 46],
+              ["h", 26, 22],
+              ["h", 28, 70],
+              ["h", 42, 44],
+              ["v", 58, 30],
+              ["v", 70, 66],
+              ["v", 74, 24],
+              ["v", 86, 48],
+            ].map(([team, l, t]) => (
+              <span key={`${l}-${t}`} className={`p ${team}`} style={{ left: `${l}%`, top: `${t}%` }} />
+            ))}
+          </div>
+        </div>
+        <div>
+          <span className="status">
+            <T fr="Nouveau · en production" en="New · in production" />
+          </span>
+          <h3>Khonamis Game</h3>
+          <p className="what fr">Jeu de football virtuel multijoueur. Les joueurs suivent et jouent les matchs en direct, depuis leur navigateur.</p>
+          <p className="what en">Multiplayer virtual football game. Players follow and play matches live, from their browser.</p>
+          <Points
+            fr={[
+              "Matchs synchronisés en temps réel entre tous les joueurs connectés",
+              "Construit sur le socle temps réel que j’ai conçu pour Dice Game : Socket.IO et état partagé dans Redis",
+              "Branché sur le porte-monnaie unique de k-tika : le solde gagné ou rechargé sert aussi sur Dice Game",
+              "Deuxième jeu de l’écosystème, lancé sans réécrire les comptes ni les paiements : l’architecture se réutilise d’un jeu à l’autre",
+            ]}
+            en={[
+              "Matches synced in real time across all connected players",
+              "Built on the real-time foundation I designed for Dice Game: Socket.IO with shared state in Redis",
+              "Plugged into the single k-tika wallet: balance won or topped up also works on Dice Game",
+              "Second game in the ecosystem, launched without rewriting accounts or payments: the architecture carries over from one game to the next",
+            ]}
+          />
+          <Stack items={["NestJS", "Socket.IO", "Redis", "React", "Docker"]} />
+          <a className="visit" data-track="project-link" data-track-project="khonamis" href="https://khonamis.k-tika.com" target="_blank" rel="noopener noreferrer">
+            <T fr="Visiter khonamis.k-tika.com" en="Visit khonamis.k-tika.com" />
+          </a>
+        </div>
+      </article>
+
       {/* Certification blockchain */}
-      <article className={cls("big flip proj", "web blockchain")}>
+      <article className={cls("big proj", "web blockchain")}>
         <div className="scene chainscene anim" aria-hidden="true">
           <div className="diploma">
             <div className="dt fr">Diplôme de master</div>
@@ -374,93 +426,63 @@ export default function Projects() {
           stack={["Node.js", "Webhooks", "MongoDB"]}
         />
 
-        {/* Écosystème */}
+        {/* Écosystème k-tika */}
         <Tile
-          className={cls("tile proj", "devops realtime web")}
+          className={cls("tile proj", "devops realtime web pay")}
           scene={
             <div className="scene eco anim">
-              <svg viewBox="0 0 320 200" role="img" aria-label="Deux interfaces Next.js reliées à une API NestJS, Redis et MongoDB">
+              <svg viewBox="0 0 320 200" role="img" aria-label="k-tika.com, Dice Game et Khonamis reliés à une API NestJS commune et à un porte-monnaie unique">
                 <defs>
-                  <path id="pa" d="M70 52 C120 52 120 100 160 100" />
-                  <path id="pb" d="M70 148 C120 148 120 100 160 100" />
-                  <path id="pc" d="M160 100 C200 100 210 52 250 52" />
-                  <path id="pd" d="M160 100 C200 100 210 148 250 148" />
+                  <path id="pa" d="M92 34 C120 34 122 100 148 100" />
+                  <path id="pb" d="M92 100 L148 100" />
+                  <path id="pc" d="M92 166 C120 166 122 100 148 100" />
+                  <path id="pd" d="M212 100 C228 100 228 56 236 56" />
+                  <path id="pe" d="M212 100 C228 100 228 146 236 146" />
                 </defs>
                 <g fill="none" stroke="rgba(159,176,204,.35)" strokeWidth="1.5">
                   <use href="#pa" />
                   <use href="#pb" />
                   <use href="#pc" />
                   <use href="#pd" />
+                  <use href="#pe" />
                 </g>
-                <g style={{ fontFamily: "var(--body)" }} fontSize="11" fontWeight="600" textAnchor="middle">
-                  <rect x="14" y="36" width="70" height="32" rx="8" fill="#0e1a33" stroke="rgba(159,176,204,.4)" />
-                  <text x="49" y="56" fill="#f2f5fa">Jeu</text>
-                  <rect x="14" y="132" width="70" height="32" rx="8" fill="#0e1a33" stroke="rgba(159,176,204,.4)" />
-                  <text x="49" y="152" fill="#f2f5fa">Wallet</text>
-                  <rect x="124" y="82" width="74" height="36" rx="9" fill="#ffcc1f" />
-                  <text x="161" y="104" fill="#0e1a33">NestJS</text>
-                  <rect x="236" y="36" width="70" height="32" rx="8" fill="#0e1a33" stroke="rgba(159,176,204,.4)" />
-                  <text x="271" y="56" fill="#f2f5fa">Redis</text>
-                  <rect x="236" y="132" width="70" height="32" rx="8" fill="#0e1a33" stroke="rgba(159,176,204,.4)" />
-                  <text x="271" y="152" fill="#f2f5fa">MongoDB</text>
+                <g style={{ fontFamily: "var(--body)" }} fontSize="10.5" fontWeight="600" textAnchor="middle">
+                  <rect x="8" y="18" width="84" height="32" rx="8" fill="#0e1a33" stroke="#8fb7ff" />
+                  <text x="50" y="38" fill="#f2f5fa">k-tika.com</text>
+                  <rect x="8" y="84" width="84" height="32" rx="8" fill="#0e1a33" stroke="rgba(159,176,204,.4)" />
+                  <text x="50" y="104" fill="#f2f5fa">dicegame.</text>
+                  <rect x="8" y="150" width="84" height="32" rx="8" fill="#0e1a33" stroke="rgba(159,176,204,.4)" />
+                  <text x="50" y="170" fill="#f2f5fa">khonamis.</text>
+                  <rect x="148" y="82" width="64" height="36" rx="9" fill="#ffcc1f" />
+                  <text x="180" y="104" fill="#0e1a33">API</text>
+                  <rect x="236" y="38" width="78" height="36" rx="9" fill="#f2f5fa" />
+                  <text className="fr" x="275" y="53" fill="#0e1a33">Porte-</text>
+                  <text className="fr" x="275" y="66" fill="#0e1a33">monnaie</text>
+                  <text className="en" x="275" y="60" fill="#0e1a33">E-wallet</text>
+                  <rect x="236" y="130" width="78" height="32" rx="8" fill="#0e1a33" stroke="rgba(159,176,204,.4)" />
+                  <text x="275" y="150" fill="#f2f5fa">Redis · DB</text>
                 </g>
-                <circle r="4" fill="#ffcc1f">
-                  <animateMotion dur="2.2s" repeatCount="indefinite">
-                    <mpath href="#pa" />
-                  </animateMotion>
-                </circle>
-                <circle r="4" fill="#52d6a0">
-                  <animateMotion dur="2.6s" begin=".6s" repeatCount="indefinite">
-                    <mpath href="#pb" />
-                  </animateMotion>
-                </circle>
-                <circle r="4" fill="#8fb7ff">
-                  <animateMotion dur="2s" begin=".3s" repeatCount="indefinite">
-                    <mpath href="#pc" />
-                  </animateMotion>
-                </circle>
-                <circle r="4" fill="#8fb7ff">
-                  <animateMotion dur="2.4s" begin="1s" repeatCount="indefinite">
-                    <mpath href="#pd" />
-                  </animateMotion>
-                </circle>
+                {[
+                  ["#8fb7ff", "2.4s", "0s", "#pa"],
+                  ["#ffcc1f", "1.8s", ".5s", "#pb"],
+                  ["#8fb7ff", "2.6s", "1s", "#pc"],
+                  ["#52d6a0", "1.6s", ".3s", "#pd"],
+                  ["#52d6a0", "1.9s", ".9s", "#pe"],
+                ].map(([c, dur, begin, path]) => (
+                  <circle key={path} r="4" fill={c}>
+                    <animateMotion dur={dur} begin={begin} repeatCount="indefinite">
+                      <mpath href={path} />
+                    </animateMotion>
+                  </circle>
+                ))}
               </svg>
             </div>
           }
           status={<T fr="En production" en="In production" />}
-          title={<T fr="Écosystème Dice multi-applications" en="Dice multi-app ecosystem" />}
-          fr="Une API partagée par l'interface de jeu et l'interface porte-monnaie, dans un monorepo. Sessions sécurisées côté serveur pour les comptes qui manipulent de l'argent."
-          en="One API shared by the game and wallet front ends, in a monorepo. Server-side secure sessions for accounts that handle money."
-          stack={["Turborepo", "iron-session", "Docker", "Coolify"]}
-        />
-
-        {/* Khonamis */}
-        <Tile
-          className={cls("tile proj", "realtime")}
-          scene={
-            <div className="scene anim" aria-hidden="true">
-              <div className="pitch">
-                <span className="score">2 – 1</span>
-                <span className="ball" />
-                {[
-                  ["h", 18, 30],
-                  ["h", 30, 66],
-                  ["h", 42, 42],
-                  ["v", 62, 28],
-                  ["v", 74, 62],
-                  ["v", 86, 40],
-                ].map(([team, l, t]) => (
-                  <span key={`${l}-${t}`} className={`p ${team}`} style={{ left: `${l}%`, top: `${t}%` }} />
-                ))}
-              </div>
-            </div>
-          }
-          status={<T fr="En production" en="In production" />}
-          title="Khonamis Game"
-          fr="Jeu de football virtuel multijoueur, construit sur la même base temps réel que Dice Game."
-          en="Multiplayer virtual football game, built on the same real-time foundation as Dice Game."
-          stack={["Socket.IO", "Redis", "React"]}
-          link={{ href: "https://khonamis.k-tika.com", label: "khonamis.k-tika.com" }}
+          title={<T fr="Écosystème k-tika" en="k-tika ecosystem" />}
+          fr="k-tika.com est la plateforme principale ; chaque jeu vit sur son propre sous-domaine. Tous partagent un porte-monnaie électronique unique : un joueur recharge une fois et joue partout avec le même solde. Une API NestJS commune dans un monorepo, avec des sessions sécurisées côté serveur pour les comptes qui manipulent de l’argent."
+          en="k-tika.com is the main platform; each game lives on its own subdomain. They all share a single e-wallet: players top up once and play everywhere with the same balance. One shared NestJS API in a monorepo, with server-side secure sessions for accounts that handle money."
+          stack={["NestJS", "Turborepo", "iron-session", "Redis", "Coolify"]}
         />
 
         {/* IELTS */}

@@ -12,6 +12,7 @@ export default function Nav() {
           <span className="logo-name">Cédric Kaze Ngangue</span>
         </a>
         <div className="links">
+          <a href="#croissance"><T fr="Croissance" en="Growth" /></a>
           <a href="#projets"><T fr="Projets" en="Projects" /></a>
           <a href="#livraison"><T fr="Livraison" en="Delivery" /></a>
           <a href="#competences"><T fr="Compétences" en="Skills" /></a>

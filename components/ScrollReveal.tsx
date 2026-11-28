@@ -4,10 +4,10 @@ import { useEffect } from "react";
 
 /* Doit rester synchronisé avec la liste de sélecteurs de globals.css (section « Apparition au défilement »). */
 const SELECTOR =
-  ".hero-grid > *, .fig, .sec > h2, .sec > .intro, .filters, .big, .tile, .stage, .backup, .term, .marquee, .skill, .step, .contact, body > footer";
+  ".hero-grid > *, .fig, .sec > h2, .sec > .intro, .filters, .growth-chart, .gy, .big, .tile, .stage, .backup, .term, .marquee, .skill, .step, .contact, body > footer";
 
 /* Éléments présentés en grille : ils apparaissent l'un après l'autre. */
-const STAGGERED = ".hero-grid > *, .fig, .tile, .stage, .skill";
+const STAGGERED = ".hero-grid > *, .fig, .gy, .tile, .stage, .skill";
 
 export default function ScrollReveal() {
   useEffect(() => {
